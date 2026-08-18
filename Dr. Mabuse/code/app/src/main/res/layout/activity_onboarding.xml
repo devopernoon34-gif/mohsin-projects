@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/btnStart"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_bg"
+    android:clickable="true"
+    android:focusable="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/imageContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Center Serif Title -->
+        <TextView
+            android:id="@+id/titleTv"
+            style="@style/TextAppearance.Headline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Escape Into a\nWorld of Words"
+            android:textColor="@color/text_primary_light"
+            android:textSize="26sp"
+            android:lineSpacingMultiplier="1.2"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Orbiting Book 1 (Top - 0 degrees) -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="66dp"
+            android:layout_height="96dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="3dp"
+            app:layout_constraintCircle="@id/titleTv"
+            app:layout_constraintCircleAngle="0"
+            app:layout_constraintCircleRadius="150dp"
+            tools:ignore="MissingConstraints">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/book_1" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Orbiting Book 2 (Top-Right - 60 degrees) -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="66dp"
+            android:layout_height="96dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="3dp"
+            app:layout_constraintCircle="@id/titleTv"
+            app:layout_constraintCircleAngle="60"
+            app:layout_constraintCircleRadius="150dp"
+            tools:ignore="MissingConstraints">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/book_2" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Orbiting Book 3 (Bottom-Right - 120 degrees) -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="66dp"
+            android:layout_height="96dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="3dp"
+            app:layout_constraintCircle="@id/titleTv"
+            app:layout_constraintCircleAngle="120"
+            app:layout_constraintCircleRadius="150dp"
+            tools:ignore="MissingConstraints">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/book_3" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Orbiting Book 4 (Bottom - 180 degrees) -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="66dp"
+            android:layout_height="96dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="3dp"
+            app:layout_constraintCircle="@id/titleTv"
+            app:layout_constraintCircleAngle="180"
+            app:layout_constraintCircleRadius="150dp"
+            tools:ignore="MissingConstraints">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/book_4" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Orbiting Book 5 (Bottom-Left - 240 degrees) -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="66dp"
+            android:layout_height="96dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="3dp"
+            app:layout_constraintCircle="@id/titleTv"
+            app:layout_constraintCircleAngle="240"
+            app:layout_constraintCircleRadius="150dp"
+            tools:ignore="MissingConstraints">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/book_5" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Orbiting Book 6 (Top-Left - 300 degrees) -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="66dp"
+            android:layout_height="96dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="3dp"
+            app:layout_constraintCircle="@id/titleTv"
+            app:layout_constraintCircleAngle="300"
+            app:layout_constraintCircleRadius="150dp"
+            tools:ignore="MissingConstraints">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/book_6" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Tap to Start subtitle guide at the bottom -->
+        <TextView
+            android:id="@+id/descTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="48dp"
+            android:alpha="0.5"
+            android:fontFamily="@font/manrope"
+            android:text="Tap anywhere to start"
+            android:textColor="@color/text_secondary_light"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

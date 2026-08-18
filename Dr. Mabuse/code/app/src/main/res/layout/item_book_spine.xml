@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardSpine"
+    android:layout_width="40dp"
+    android:layout_height="180dp"
+    android:layout_marginHorizontal="6dp"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    app:cardCornerRadius="6dp"
+    app:cardElevation="3dp"
+    app:strokeWidth="0dp">
+
+    <RelativeLayout
+        android:id="@+id/spineBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <TextView
+            android:id="@+id/tvBookTitleVertical"
+            android:layout_width="180dp"
+            android:layout_height="match_parent"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="KILLING FLOOR"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:rotation="270"
+            android:fontFamily="@font/newsreader" />
+
+    </RelativeLayout>
+</com.google.android.material.card.MaterialCardView>
