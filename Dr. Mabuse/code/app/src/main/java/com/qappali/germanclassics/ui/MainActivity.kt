@@ -7,15 +7,18 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import com.facebook.ads.AdView
 import com.qappali.germanclassics.R
 import com.qappali.germanclassics.databinding.ActivityMainBinding
 import com.qappali.germanclassics.utils.BookProvider
+import com.qappali.germanclassics.utils.FacebookAdsManager
 import com.qappali.germanclassics.utils.PrefManager
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var pref: PrefManager
+    private var bannerAdView: AdView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +34,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         pref = PrefManager(this)
+
+        // Load Facebook Banner Ad
+        bannerAdView = FacebookAdsManager.loadBanner(this, binding.bannerContainer)
 
         // Setup bottom fragment navigation
         binding.bottomNavigation.setOnItemSelectedListener { item ->
@@ -89,5 +95,10 @@ class MainActivity : AppCompatActivity() {
         } else {
             super.onBackPressed()
         }
+    }
+
+    override fun onDestroy() {
+        bannerAdView?.destroy()
+        super.onDestroy()
     }
 }

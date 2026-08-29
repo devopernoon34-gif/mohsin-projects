@@ -23,6 +23,7 @@ class BookmarksActivity : AppCompatActivity() {
     private lateinit var pref: PrefManager
     private lateinit var allBookmarks: List<Bookmark>
     private val pdfCacheMap = mutableMapOf<String, File>()
+    private var nativeAd: com.facebook.ads.NativeAdBase? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +38,9 @@ class BookmarksActivity : AppCompatActivity() {
         }
 
         pref = PrefManager(this)
+
+        // Load Native Banner Ad
+        nativeAd = com.qappali.germanclassics.utils.FacebookAdsManager.loadNativeBanner(this, binding.nativeAdContainer)
 
         binding.backBtn.setOnClickListener { finish() }
         binding.bookmarksRcv.layoutManager = LinearLayoutManager(this)
@@ -157,5 +161,10 @@ class BookmarksActivity : AppCompatActivity() {
         } else {
             binding.bookmarksRcv.visibility = android.view.View.VISIBLE
         }
+    }
+
+    override fun onDestroy() {
+        nativeAd?.destroy()
+        super.onDestroy()
     }
 }

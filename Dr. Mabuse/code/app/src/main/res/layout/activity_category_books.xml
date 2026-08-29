@@ -93,12 +93,21 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- NATIVE BANNER AD CONTAINER -->
+    <com.facebook.ads.NativeAdLayout
+        android:id="@+id/nativeAdContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/titleRow" />
+
     <!-- 2-COLUMN RECYCLERVIEW -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/booksRcv"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:clipToPadding="false"
         android:paddingHorizontal="16dp"
         android:paddingBottom="24dp"
@@ -106,7 +115,7 @@
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
         app:spanCount="2"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/titleRow"
+        app:layout_constraintTop_toBottomOf="@id/nativeAdContainer"
         tools:listitem="@layout/item_grid_book_redesign" />
 
     <!-- Hidden search controls to maintain code compatibility if needed, though they aren't shown -->

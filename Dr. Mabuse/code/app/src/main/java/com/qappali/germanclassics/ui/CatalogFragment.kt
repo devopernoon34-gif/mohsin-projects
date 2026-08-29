@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.qappali.germanclassics.R
 import com.qappali.germanclassics.databinding.FragmentCatalogBinding
 import com.qappali.germanclassics.entity.Book
 import com.qappali.germanclassics.adapter.PopularBookAdapter
@@ -43,16 +44,31 @@ class CatalogFragment : Fragment() {
             adapter = popularAdapter
         }
 
-        // 2. Featured Card
-        if (books.isNotEmpty()) {
-            val featuredBook = books.getOrNull(1) ?: books[0]
-            binding.imgFeaturedCover.setImageResource(featuredBook.coverImage)
-            binding.tvFeaturedAuthor.text = featuredBook.author
-            binding.tvFeaturedTitle.text = featuredBook.title
-            binding.tvFeaturedDesc.text = featuredBook.description
-            binding.featuredCard.setOnClickListener {
-                openBookDetails(featuredBook)
+        // 2. Featured 4-Book ViewPager2 Slider (Manual user swipe only)
+        val featuredBooks = books.take(4)
+        if (featuredBooks.isNotEmpty()) {
+            val sliderAdapter = com.qappali.germanclassics.adapter.FeaturedSliderAdapter(featuredBooks) { book ->
+                openBookDetails(book)
             }
+            binding.featuredViewPager.adapter = sliderAdapter
+
+            val dots = listOf(binding.dot0, binding.dot1, binding.dot2, binding.dot3)
+            binding.featuredViewPager.registerOnPageChangeCallback(object : androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    val density = resources.displayMetrics.density
+                    dots.forEachIndexed { index, dotView ->
+                        val layoutParams = dotView.layoutParams
+                        if (index == position) {
+                            layoutParams.width = (16 * density).toInt()
+                            dotView.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.primary))
+                        } else {
+                            layoutParams.width = (6 * density).toInt()
+                            dotView.backgroundTintList = android.content.res.ColorStateList.valueOf(requireContext().getColor(R.color.indicator_grey))
+                        }
+                        dotView.layoutParams = layoutParams
+                    }
+                }
+            })
         }
 
         // 3. Recent Arrivals list
@@ -92,11 +108,13 @@ class CatalogFragment : Fragment() {
     }
 
     private fun openBookDetails(book: Book) {
-        val intent = Intent(requireActivity(), BookDetailsActivity::class.java).apply {
-            putExtra("book", book)
+        com.qappali.germanclassics.utils.FacebookAdsManager.showInterstitialOnCounter(requireActivity()) {
+            val intent = Intent(requireActivity(), BookDetailsActivity::class.java).apply {
+                putExtra("book", book)
+            }
+            startActivity(intent)
+            requireActivity().overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
         }
-        startActivity(intent)
-        requireActivity().overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
     }
 
     override fun onDestroyView() {

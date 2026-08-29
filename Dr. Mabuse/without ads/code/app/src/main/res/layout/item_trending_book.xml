@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardCover"
+    android:layout_width="60dp"
+    android:layout_height="140dp"
+    android:layout_marginEnd="4dp"
+    app:strokeWidth="0dp"
+    app:cardBackgroundColor="@color/surface_variant_light"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="4dp">
+
+    <!-- Book spine / cover image showing as tall narrow card -->
+    <ImageView
+        android:id="@+id/imgBookCover"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/book_1" />
+
+    <!-- "Done" badge overlay (bottom left) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="bottom">
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_done_badge"
+            android:paddingHorizontal="5dp"
+            android:paddingVertical="2dp">
+            <TextView
+                android:id="@+id/tvBookTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/tvAuthorName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </FrameLayout>
+    </FrameLayout>
+
+</com.google.android.material.card.MaterialCardView>

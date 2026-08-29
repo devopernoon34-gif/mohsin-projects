@@ -18,6 +18,7 @@ class CategoryBooksActivity : AppCompatActivity() {
     private lateinit var pref: PrefManager
     private lateinit var gridAdapter: BookGridAdapter
     private var allBooksInCategory = mutableListOf<Book>()
+    private var nativeAd: com.facebook.ads.NativeAdBase? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +33,9 @@ class CategoryBooksActivity : AppCompatActivity() {
         pref = PrefManager(this)
         val category = intent.getStringExtra("category") ?: "Books"
         binding.bookshelfTitle.text = if (category == "All Books") "Your bookshelf" else category
+
+        // Load Native Banner Ad
+        nativeAd = com.qappali.germanclassics.utils.FacebookAdsManager.loadNativeBanner(this, binding.nativeAdContainer)
 
         setupBooks(category)
         
@@ -49,12 +53,19 @@ class CategoryBooksActivity : AppCompatActivity() {
         binding.tvBookCountBadge.text = "${allBooksInCategory.size} books"
 
         gridAdapter = BookGridAdapter(allBooksInCategory, pref) { book ->
-            val intent = Intent(this, BookDetailsActivity::class.java)
-            intent.putExtra("book", book)
-            startActivity(intent)
+            com.qappali.germanclassics.utils.FacebookAdsManager.showInterstitialOnCounter(this) {
+                val intent = Intent(this, BookDetailsActivity::class.java)
+                intent.putExtra("book", book)
+                startActivity(intent)
+            }
         }
 
         binding.booksRcv.layoutManager = GridLayoutManager(this, 2)
         binding.booksRcv.adapter = gridAdapter
+    }
+
+    override fun onDestroy() {
+        nativeAd?.destroy()
+        super.onDestroy()
     }
 }

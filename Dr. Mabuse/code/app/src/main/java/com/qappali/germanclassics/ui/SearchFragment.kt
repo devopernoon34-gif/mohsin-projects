@@ -37,9 +37,11 @@ class SearchFragment : Fragment() {
         filteredList.addAll(fullBooksList)
 
         adapter = PopularBookAdapter(filteredList) { book ->
-            val intent = Intent(requireActivity(), BookDetailsActivity::class.java)
-            intent.putExtra("book", book)
-            startActivity(intent)
+            com.qappali.germanclassics.utils.FacebookAdsManager.showInterstitialOnCounter(requireActivity()) {
+                val intent = Intent(requireActivity(), BookDetailsActivity::class.java)
+                intent.putExtra("book", book)
+                startActivity(intent)
+            }
         }
 
         binding.searchRcv.layoutManager = GridLayoutManager(requireContext(), 2)

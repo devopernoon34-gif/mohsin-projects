@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Main Palette (Dark / Night Mode) -->
+    <color name="primary">#601A18</color>
+    <color name="accent">#601A18</color>
+    <color name="app_bg">#120E0D</color>
+    <color name="surface">#1E1816</color>
+    <color name="search_bg">#2A221F</color>
+    <color name="surface_variant_light">#2E1E1C</color>
+
+    <!-- Reading Card & Done Tag in Dark Mode -->
+    <color name="card_salmon">#2E1E1C</color>
+    <color name="done_green">#4ADE80</color>
+    <color name="accent_salmon">#601A18</color>
+    <color name="accent_salmon_light">#2E1E1C</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary_light">#FCFAF7</color>
+    <color name="text_secondary_light">#ABA198</color>
+    <color name="text_primary_dark">#FCFAF7</color>
+    <color name="text_secondary_dark">#ABA198</color>
+
+    <!-- Borders & Navigation -->
+    <color name="border_color">#2E2522</color>
+    <color name="border_black">#2E2522</color>
+    <color name="indicator_grey">#475569</color>
+    <color name="active_nav">#601A18</color>
+    <color name="inactive_nav">#475569</color>
+    <color name="nav_active_bg">#2E1E1C</color>
+
+    <!-- Book Spine Colors in Dark Mode -->
+    <color name="spine_red">#EF4444</color>
+    <color name="spine_green">#10B981</color>
+    <color name="spine_cream">#FFFBEB</color>
+    <color name="spine_dark">#1F2937</color>
+    <color name="spine_blue">#3B82F6</color>
+    <color name="spine_teal">#14B8A6</color>
+    <color name="spine_orange">#F97316</color>
+    <color name="spine_purple">#8B5CF6</color>
+
+    <!-- Legacy / Compatibility Mappings -->
+    <color name="primary_navy">#F8FAFC</color>
+    <color name="secondary_slate">#1F2937</color>
+    <color name="tertiary_gold">#D4845A</color>
+    <color name="accent_gold">#D4845A</color>
+    <color name="accent_peach">#2A1B14</color>
+    <color name="accent_red">#EF4444</color>
+    <color name="chip_bg_light">#1F2937</color>
+    <color name="chip_bg_selected_light">#F8FAFC</color>
+    <color name="glass_white">#1F2937</color>
+    <color name="glass_black">#111827</color>
+    <color name="app_bg_light">#0B0F19</color>
+    <color name="surface_light">#111827</color>
+    <color name="app_bg_dark">#0B0F19</color>
+    <color name="surface_dark">#111827</color>
+    <color name="surface_variant_dark">#1F2937</color>
+    <color name="purple_200">#D4845A</color>
+    <color name="purple_500">#F8FAFC</color>
+    <color name="purple_700">#F8FAFC</color>
+    <color name="teal_200">#D4845A</color>
+    <color name="teal_700">#D4845A</color>
+</resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="dark_grey">#1E293B</color>
+
+    <!-- App Main Palette (Light) -->
+    <color name="primary">#601A18</color>
+    <color name="accent">#601A18</color>
+    <color name="app_bg">#FAF8F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="search_bg">#FFFFFF</color>
+    <color name="surface_variant_light">#F5EFEB</color>
+
+    <!-- Reading Card & Done Tag -->
+    <color name="card_salmon">#F5EFEB</color>
+    <color name="done_green">#4ADE80</color>
+    <color name="accent_salmon">#601A18</color>
+    <color name="accent_salmon_light">#F5EFEB</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary_light">#222222</color>
+    <color name="text_secondary_light">#666666</color>
+    <color name="text_primary_dark">#222222</color>
+    <color name="text_secondary_dark">#666666</color>
+
+    <!-- Borders & Navigation -->
+    <color name="border_color">#EBE7E2</color>
+    <color name="border_black">#EBE7E2</color>
+    <color name="indicator_grey">#CBD5E1</color>
+    <color name="active_nav">#601A18</color>
+    <color name="inactive_nav">#94A3B8</color>
+    <color name="nav_active_bg">#F5EFEB</color>
+
+    <!-- Book Spine Colors -->
+    <color name="spine_red">#EF4444</color>
+    <color name="spine_green">#10B981</color>
+    <color name="spine_cream">#FFFBEB</color>
+    <color name="spine_dark">#1E293B</color>
+    <color name="spine_blue">#3B82F6</color>
+    <color name="spine_teal">#14B8A6</color>
+    <color name="spine_orange">#F97316</color>
+    <color name="spine_purple">#8B5CF6</color>
+
+    <!-- Legacy / Compatibility Mappings -->
+    <color name="primary_navy">#1E293B</color>
+    <color name="secondary_slate">#EBECEF</color>
+    <color name="tertiary_gold">#FEDC9C</color>
+    <color name="accent_gold">#D4845A</color>
+    <color name="accent_peach">#FFF1EC</color>
+    <color name="accent_red">#EF4444</color>
+    <color name="chip_bg_light">#EBECEF</color>
+    <color name="chip_bg_selected_light">#1E293B</color>
+    <color name="glass_white">#E2E8F0</color>
+    <color name="glass_black">#1E293B</color>
+    <color name="app_bg_light">#F8F8FA</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="app_bg_dark">#F8F8FA</color>
+    <color name="surface_dark">#FFFFFF</color>
+    <color name="surface_variant_dark">#EBECEF</color>
+    <color name="purple_200">#FEDC9C</color>
+    <color name="purple_500">#1E293B</color>
+    <color name="purple_700">#1E293B</color>
+    <color name="teal_200">#FEDC9C</color>
+    <color name="teal_700">#D4845A</color>
+</resources>

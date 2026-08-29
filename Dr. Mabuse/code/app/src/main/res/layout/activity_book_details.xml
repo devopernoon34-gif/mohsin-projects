@@ -52,30 +52,9 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
-        <!-- Share Button -->
+        <!-- Share Button (Aligned to parent end) -->
         <FrameLayout
             android:id="@+id/shareBtn"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginEnd="10dp"
-            android:background="@drawable/bg_circle_button_outline"
-            android:backgroundTint="@color/border_color"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintEnd_toStartOf="@id/bookmarkBtn"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
-            <ImageView
-                android:layout_width="16dp"
-                android:layout_height="16dp"
-                android:layout_gravity="center"
-                android:src="@drawable/share"
-                app:tint="@color/text_primary_light" />
-        </FrameLayout>
-
-        <!-- Bookmark / Saved Button -->
-        <FrameLayout
-            android:id="@+id/bookmarkBtn"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="@drawable/bg_circle_button_outline"
@@ -89,7 +68,7 @@
                 android:layout_width="16dp"
                 android:layout_height="16dp"
                 android:layout_gravity="center"
-                android:src="@drawable/bookmark"
+                android:src="@drawable/share"
                 app:tint="@color/text_primary_light" />
         </FrameLayout>
 
@@ -144,7 +123,7 @@
                 android:layout_marginTop="24dp"
                 android:gravity="center"
                 android:textColor="@color/text_primary_light"
-                android:textSize="26sp"
+                android:textSize="24sp"
                 android:textStyle="bold"
                 tools:text="The Alchemist Story" />
 
@@ -164,7 +143,7 @@
                 android:gravity="center"
                 android:textColor="@color/text_secondary_light"
                 android:textSize="14sp"
-                tools:text="Paulo Coelho" />
+                tools:text="by Norbert Jacques" />
 
             <!-- Horizontal meta tags / badges -->
             <LinearLayout
@@ -241,7 +220,7 @@
 
             </LinearLayout>
 
-            <!-- 3. SEGMENTED TAB SELECTORS (About Book, Chapter, Review) -->
+            <!-- 3. INTERACTIVE SEGMENTED TAB SELECTORS (About Book, Chapter, Review) -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
@@ -257,8 +236,9 @@
                     android:weightSum="3"
                     android:padding="3dp">
 
-                    <!-- Selected pill -->
+                    <!-- Tab 1: About Book -->
                     <androidx.cardview.widget.CardView
+                        android:id="@+id/tabAboutBookCard"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -266,6 +246,7 @@
                         app:cardElevation="1dp"
                         app:cardBackgroundColor="@color/surface">
                         <TextView
+                            android:id="@+id/tvTabAbout"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
@@ -276,49 +257,167 @@
                             android:fontFamily="@font/manrope" />
                     </androidx.cardview.widget.CardView>
 
-                    <TextView
+                    <!-- Tab 2: Chapters -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/tabChapterCard"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="Chapter"
-                        android:textColor="@color/text_secondary_light"
-                        android:textSize="12sp"
-                        android:fontFamily="@font/manrope" />
+                        app:cardCornerRadius="21dp"
+                        app:cardElevation="0dp"
+                        app:cardBackgroundColor="@android:color/transparent">
+                        <TextView
+                            android:id="@+id/tvTabChapter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="Chapters"
+                            android:textColor="@color/text_secondary_light"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/manrope" />
+                    </androidx.cardview.widget.CardView>
 
-                    <TextView
+                    <!-- Tab 3: Reviews -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/tabReviewCard"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="Review"
-                        android:textColor="@color/text_secondary_light"
-                        android:textSize="12sp"
-                        android:fontFamily="@font/manrope" />
+                        app:cardCornerRadius="21dp"
+                        app:cardElevation="0dp"
+                        app:cardBackgroundColor="@android:color/transparent">
+                        <TextView
+                            android:id="@+id/tvTabReview"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="Reviews"
+                            android:textColor="@color/text_secondary_light"
+                            android:textSize="12sp"
+                            android:fontFamily="@font/manrope" />
+                    </androidx.cardview.widget.CardView>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- 4. DESCRIPTION PARAGRAPH -->
-            <TextView
+            <!-- FACEBOOK NATIVE BANNER AD CONTAINER -->
+            <com.facebook.ads.NativeAdLayout
+                android:id="@+id/nativeAdContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="About Book this eBook"
-                android:textColor="@color/text_primary_light"
-                android:textSize="15sp"
-                android:textStyle="bold"
-                android:fontFamily="@font/manrope" />
+                android:layout_marginTop="16dp"
+                android:visibility="gone" />
 
-            <TextView
-                android:id="@+id/tvDescription"
-                style="@style/TextAppearance.Body"
+            <!-- 4. TAB CONTENT CONTAINER -->
+            <!-- CONTENT TAB 1: ABOUT BOOK -->
+            <LinearLayout
+                android:id="@+id/layoutTabAbout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:lineSpacingMultiplier="1.3"
-                android:textColor="@color/text_secondary_light"
-                android:textSize="13sp"
-                android:text="The Alchemist is a deeply inspiring and philosophical novel that tells the story of Santiago, a young shepherd boy from Spain who dreams of discovering a hidden treasure near the Egyptian pyramids. Driven by a recurring dream and a strong desire to change his life, Santiago decides to leave behind his simple routine and set out on a journey in search of his treasure. As he travels across distant lands, from the markets of Tangier to the vast deserts of Egypt, Santiago faces many challenges and meets unique characters." />
+                android:layout_marginTop="20dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Synopsis &amp; Details"
+                    android:textColor="@color/text_primary_light"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manrope" />
+
+                <TextView
+                    android:id="@+id/tvDescription"
+                    style="@style/TextAppearance.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingMultiplier="1.35"
+                    android:textColor="@color/text_secondary_light"
+                    android:textSize="13sp"
+                    tools:text="The Alchemist is a deeply inspiring and philosophical novel..." />
+
+                <!-- Features list -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_chip_small"
+                    android:backgroundTint="@color/surface_variant_light"
+                    android:padding="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="✨ Edition Features"
+                        android:textColor="@color/text_primary_light"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="• Full Unabridged Original Text\n• Built-in Page Bookmarks &amp; Notes\n• Optimized for Day &amp; Night Reading\n• 100% Offline Access"
+                        android:textColor="@color/text_secondary_light"
+                        android:textSize="12sp"
+                        android:lineSpacingMultiplier="1.3" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- CONTENT TAB 2: CHAPTERS LIST -->
+            <LinearLayout
+                android:id="@+id/layoutTabChapters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Table of Contents"
+                    android:textColor="@color/text_primary_light"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manrope" />
+
+                <!-- Chapters List Container -->
+                <LinearLayout
+                    android:id="@+id/chaptersListContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- CONTENT TAB 3: REVIEWS -->
+            <LinearLayout
+                android:id="@+id/layoutTabReviews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Reader Reviews &amp; Ratings"
+                    android:textColor="@color/text_primary_light"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/manrope" />
+
+                <!-- Review Items Container -->
+                <LinearLayout
+                    android:id="@+id/reviewsListContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

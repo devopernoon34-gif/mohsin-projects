@@ -24,6 +24,7 @@ class BookmarksFragment : Fragment() {
     private lateinit var pref: PrefManager
     private lateinit var allBookmarks: List<Bookmark>
     private val pdfCacheMap = mutableMapOf<String, File>()
+    private var nativeAd: com.facebook.ads.NativeAdBase? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -38,6 +39,9 @@ class BookmarksFragment : Fragment() {
 
         pref = PrefManager(requireContext())
         binding.bookmarksRcv.layoutManager = LinearLayoutManager(requireContext())
+
+        // Load Native Banner Ad
+        nativeAd = com.qappali.germanclassics.utils.FacebookAdsManager.loadNativeBanner(requireContext(), binding.nativeAdContainer)
 
         loadBookmarks()
 
@@ -91,13 +95,15 @@ class BookmarksFragment : Fragment() {
             bookmarks = filteredBookmarks,
             getCachedPdf = { pdfName -> getCachedPdf(pdfName) },
             onClick = { bookmark ->
-                val intent = Intent(requireActivity(), ReaderActivity::class.java).apply {
-                    putExtra("bookTitle", bookmark.bookTitle)
-                    putExtra("bookAuthor", bookmark.author)
-                    putExtra("pdfName", bookmark.pdfName)
-                    putExtra("page", bookmark.page)
+                com.qappali.germanclassics.utils.FacebookAdsManager.showInterstitialOnCounter(requireActivity()) {
+                    val intent = Intent(requireActivity(), ReaderActivity::class.java).apply {
+                        putExtra("bookTitle", bookmark.bookTitle)
+                        putExtra("bookAuthor", bookmark.author)
+                        putExtra("pdfName", bookmark.pdfName)
+                        putExtra("page", bookmark.page)
+                    }
+                    startActivity(intent)
                 }
-                startActivity(intent)
             },
             onDelete = { bookmark, position ->
                 adapter.removeAt(position)
