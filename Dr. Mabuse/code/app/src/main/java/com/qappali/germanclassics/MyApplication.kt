@@ -17,9 +17,14 @@ class MyApplication : Application() {
         val pref = PrefManager(this)
         AppCompatDelegate.setDefaultNightMode(pref.getTheme())
 
-        // Enable test mode for development/testing so test ads always deliver
-        AdSettings.setTestMode(true)
-        AdSettings.turnOnSDKDebugger(this)
+        // Test mode is enabled ONLY in DEBUG to protect your account from policy violations.
+        // For Release APK / AAB (Play Store), Real Live Ads will serve automatically.
+        if (BuildConfig.DEBUG) {
+            AdSettings.setTestMode(true)
+            AdSettings.turnOnSDKDebugger(this)
+        } else {
+            AdSettings.setTestMode(false)
+        }
 
         // Initialize Meta / Facebook Audience Network SDK
         AudienceNetworkAds.buildInitSettings(this)
