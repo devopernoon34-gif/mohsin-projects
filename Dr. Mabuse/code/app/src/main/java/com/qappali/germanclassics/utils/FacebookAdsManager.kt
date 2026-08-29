@@ -20,11 +20,11 @@ object FacebookAdsManager {
     const val TAG = "FB_ADS"
 
     // =========================================================================
-    // Official Facebook Test Placement IDs (Guaranteed 100% Fill in Debug Mode)
+    // Real Meta Audience Network Placement IDs (App ID: 1775375380259522)
     // =========================================================================
-    const val BANNER_PLACEMENT_ID = "IMG_16_9_APP_INSTALL#YOUR_PLACEMENT_ID"
-    const val INTERSTITIAL_PLACEMENT_ID = "VID_HD_16_9_46S_APP_INSTALL#YOUR_PLACEMENT_ID"
-    const val NATIVE_BANNER_PLACEMENT_ID = "IMG_16_9_APP_INSTALL#YOUR_PLACEMENT_ID"
+    const val BANNER_PLACEMENT_ID = "1775375380259522_1775377353592658"
+    const val INTERSTITIAL_PLACEMENT_ID = "1775375380259522_1775378040259256"
+    const val NATIVE_BANNER_PLACEMENT_ID = "1775375380259522_1775377786925948"
 
     // =========================================================================
     // Interstitial Ad Management (3-Click Counter System)
